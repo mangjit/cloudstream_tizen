@@ -38,14 +38,24 @@ npm run dev
 
 ---
 
-## Connecting a LAN Companion Bridge (for `.cs3` Providers / Custom Sources)
+## Adding Repos / Sources
 
-Open **Sources** in CloudStream TV and enter your Companion Bridge base URL (e.g. `http://192.168.1.50:8765`). Any server exposing these CloudStream `MainAPI`-shaped JSON endpoints works automatically:
+### Option 1 — Direct On-TV Repo Manager (No Server Needed)
+Open **Sources** on your Samsung TV and paste any:
+- **HTTP Addon `manifest.json`** (`https://.../manifest.json` or `stremio://...`)
+- **M3U / M3U8 Live TV or VOD Playlist** (`https://.../playlist.m3u`)
+- **JSON Catalog Repo** (`{ "name": "...", "items": [...] }`)
 
-- `GET /api/providers` → `{ "providers": [{ "id": "...", "name": "...", "lang": "en", "hasMainPage": true }] }`
-- `GET /api/home?provider=<id>` → `{ "featured": {...}, "items": [{ "name": "Row Title", "list": [...] }] }`
-- `GET /api/search?provider=<id>&q=<query>` → `{ "results": [...] }`
-- `GET /api/load?provider=<id>&url=<itemUrl>` → `{ "name": "...", "plot": "...", "episodes": [...], "dataUrl": "..." }`
-- `POST /api/links?provider=<id>` (`{ "data": "..." }`) → `{ "links": [{ "name": "...", "url": "...", "referer": "...", "headers": {}, "quality": 1080, "type": "M3U8" }], "subtitles": [{ "lang": "English", "url": "..." }] }`
+The TV auto-detects the format, saves it locally on the TV, and routes streams with custom headers through the on-TV TizenBrew service (`127.0.0.1:8890`).
 
-Links with custom `referer` or `headers` are automatically rewritten by the TV's local TizenBrew service (`/proxy` or `/proxy/m3u8`) so Samsung AVPlay plays them cleanly.
+### Option 2 — Phone / LAN Companion Bridge (Recommended — No TV Typing!)
+Run the built-in zero-dependency LAN Companion Bridge on your Android phone (Termux) or PC:
+
+```bash
+cd cloudstream-tizenbrew
+npm run bridge
+```
+
+1. Open **`http://localhost:8765`** in your phone's Chrome browser to paste Addon `manifest.json` URLs, M3U playlists, or share local video folders (e.g. `/sdcard/Movies`) with HTTP Range seeking.
+2. In **CloudStream TV → Sources**, enter your phone's LAN Bridge URL (e.g. `http://10.0.0.14:8765`) and click **Save & Test Bridge**.
+3. Your personal config is stored locally in `bridge/bridge-config.json` (gitignored so private URLs are never pushed to GitHub).

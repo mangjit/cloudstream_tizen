@@ -383,16 +383,38 @@
       listEl.innerHTML = '';
       for (var i = 0; i < providersCache.length; i++) {
         (function (p) {
+          var row = document.createElement('div');
+          row.className = 'provider-row';
+
           var btn = document.createElement('button');
           btn.className = 'list-item-btn focusable' + (p.id === settings.activeProvider ? ' selected' : '');
-          btn.innerHTML = '<span>' + p.name + '</span><span class="muted-note">' + (p.lang || 'en').toUpperCase() + (p.id === settings.activeProvider ? ' • ACTIVE' : '') + '</span>';
+          var tag = p.source === 'direct' ? 'ON-TV' : (p.source === 'builtin' ? 'BUILT-IN' : 'BRIDGE');
+          btn.innerHTML = '<span>' + p.name + '</span><span class="muted-note">' + tag + (p.id === settings.activeProvider ? ' • ACTIVE' : '') + '</span>';
           btn.onclick = function () {
             global.CSCompat.updateSettings({ activeProvider: p.id });
             global.CSCompat.showToast('Switched source to ' + p.name);
             renderExtensionsScreen();
             renderHomeScreen();
           };
-          listEl.appendChild(btn);
+          row.appendChild(btn);
+
+          if (p.source === 'direct') {
+            var rm = document.createElement('button');
+            rm.className = 'btn-remove-small focusable';
+            rm.textContent = 'Remove';
+            rm.onclick = function () {
+              global.CSRepoEngine.removeRepo(p.id);
+              if (global.CSCompat.getSettings().activeProvider === p.id) {
+                global.CSCompat.updateSettings({ activeProvider: 'OpenMovies' });
+                renderHomeScreen();
+              }
+              global.CSCompat.showToast('Removed repo: ' + p.name);
+              renderExtensionsScreen();
+            };
+            row.appendChild(rm);
+          }
+
+          listEl.appendChild(row);
         })(providersCache[i]);
       }
     });
@@ -622,6 +644,31 @@
       document.getElementById('search-input').value = '';
       document.getElementById('search-results-grid').innerHTML = '';
       document.getElementById('search-status').textContent = 'Cleared.';
+    };
+
+    // Direct Repo / Addon Manager
+    document.getElementById('repo-add-btn').onclick = function () {
+      var input = document.getElementById('repo-url-input');
+      var status = document.getElementById('repo-add-status');
+      var raw = input ? input.value.trim() : '';
+      if (!raw) {
+        status.textContent = 'Enter a manifest.json, .m3u/.m3u8, or JSON catalog URL.';
+        return;
+      }
+      status.textContent = 'Fetching and detecting repo format...';
+      global.CSRepoEngine.addRepoByUrl(raw, '', function (err, repo) {
+        if (err) {
+          status.textContent = 'Failed: ' + err.message;
+          global.CSCompat.showToast('Repo add failed: ' + err.message, 3600);
+          return;
+        }
+        input.value = '';
+        status.textContent = 'Added ' + repo.name + ' (' + repo.kind.toUpperCase() + ')!';
+        global.CSCompat.updateSettings({ activeProvider: repo.id });
+        global.CSCompat.showToast('Added & activated: ' + repo.name);
+        renderExtensionsScreen();
+        renderHomeScreen();
+      });
     };
 
     // Extensions & Bridge form

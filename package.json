@@ -1,7 +1,7 @@
 {
   "name": "cloudstream-tizenbrew",
-  "version": "1.0.0",
-  "description": "CloudStream TV client & local proxy service for Samsung Smart TVs (Tizen 5.5+ / TizenBrew)",
+  "version": "1.1.0",
+  "description": "CloudStream TV client, direct Addon/M3U repo engine & LAN Companion Bridge for Samsung Smart TVs (Tizen 5.5+ / TizenBrew)",
   "packageType": "app",
   "appName": "CloudStream TV",
   "appPath": "app/index.html",
@@ -21,7 +21,8 @@
     "ColorF3Blue"
   ],
   "scripts": {
-    "dev": "node scripts/dev-server.js"
+    "dev": "node scripts/dev-server.js",
+    "bridge": "node bridge/server.js"
   },
   "license": "GPL-3.0-or-later"
 }

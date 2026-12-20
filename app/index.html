@@ -99,28 +99,37 @@
       <!-- EXTENSIONS & BRIDGE MANAGER SCREEN -->
       <section id="screen-extensions" class="screen">
         <div class="screen-header">
-          <h2>Sources, Companion Bridge &amp; TorrServer</h2>
-          <div class="muted-note">Connect a CloudStream Companion Bridge (for .cs3 plugins) or TorrServer on your LAN, or use built-in sources.</div>
+          <h2>Repos, Addons &amp; LAN Companion Bridge</h2>
+          <div class="muted-note">Add direct Addon manifest.json / M3U / JSON repo URLs right on your TV, or connect your phone's LAN Companion Bridge.</div>
         </div>
         <div class="panel-grid">
           <div class="tv-card-panel">
-            <h3>Active Providers</h3>
+            <h3>Add Direct Repo / Addon URL</h3>
+            <p class="panel-desc">Auto-detects HTTP Addon <strong>manifest.json</strong>, <strong>M3U/M3U8</strong> playlists, or <strong>JSON catalog</strong> repos. Saved locally on TV.</p>
+            <label class="field-label" for="repo-url-input">Repository / Addon / M3U URL</label>
+            <input id="repo-url-input" class="tv-input focusable" data-nav-group="ext-form" type="text" placeholder="https://example.com/manifest.json or playlist.m3u" />
+            <div class="form-actions">
+              <button id="repo-add-btn" class="btn-primary focusable" data-nav-group="ext-form">+ Add Repo</button>
+            </div>
+            <div id="repo-add-status" class="muted-note"></div>
+
+            <h3 class="mt-24">Active Sources &amp; Installed Repos</h3>
             <div id="providers-list" class="vertical-list"></div>
           </div>
           <div class="tv-card-panel">
-            <h3>LAN Companion Bridge (Path A)</h3>
-            <p class="panel-desc">Run a CloudStream MainAPI bridge on your PC, Raspberry Pi, NAS, or Android device to execute .cs3 extensions and stream cleanly to Tizen 5.5 AVPlay.</p>
-            <label class="field-label" for="bridge-url-input">Bridge URL (e.g. http://192.168.1.50:8765)</label>
-            <input id="bridge-url-input" class="tv-input focusable" data-nav-group="ext-form" type="text" placeholder="http://192.168.1.50:8765" />
+            <h3>Phone / LAN Companion Bridge</h3>
+            <p class="panel-desc">Run <code>npm run bridge</code> in Termux on your phone (e.g. <strong>http://10.0.0.14:8765</strong>) to manage repos from Chrome and stream local phone videos to TV.</p>
+            <label class="field-label" for="bridge-url-input">Bridge URL (e.g. http://10.0.0.14:8765)</label>
+            <input id="bridge-url-input" class="tv-input focusable" data-nav-group="ext-form" type="text" placeholder="http://10.0.0.14:8765" />
             <div class="form-actions">
               <button id="bridge-save-btn" class="btn-primary focusable" data-nav-group="ext-form">Save &amp; Test Bridge</button>
-              <button id="bridge-clear-btn" class="btn-secondary focusable" data-nav-group="ext-form">Use Built-in Only</button>
+              <button id="bridge-clear-btn" class="btn-secondary focusable" data-nav-group="ext-form">Disconnect Bridge</button>
             </div>
             <div id="bridge-test-result" class="muted-note"></div>
 
-            <h3 class="mt-24">LAN TorrServer Endpoint</h3>
-            <label class="field-label" for="torrserver-url-input">TorrServer URL (e.g. http://192.168.1.50:8090)</label>
-            <input id="torrserver-url-input" class="tv-input focusable" data-nav-group="ext-form" type="text" placeholder="http://192.168.1.50:8090" />
+            <h3 class="mt-24">LAN TorrServer Endpoint (Optional)</h3>
+            <label class="field-label" for="torrserver-url-input">TorrServer URL (e.g. http://10.0.0.14:8090)</label>
+            <input id="torrserver-url-input" class="tv-input focusable" data-nav-group="ext-form" type="text" placeholder="http://10.0.0.14:8090" />
             <div class="form-actions">
               <button id="torrserver-save-btn" class="btn-secondary focusable" data-nav-group="ext-form">Save TorrServer URL</button>
             </div>
@@ -275,6 +284,7 @@
   <!-- Strictly Chromium M69-compatible JS modules -->
   <script type="text/javascript" src="./js/compat.js"></script>
   <script type="text/javascript" src="./js/spatial-nav.js"></script>
+  <script type="text/javascript" src="./js/repo-engine.js"></script>
   <script type="text/javascript" src="./js/api-client.js"></script>
   <script type="text/javascript" src="./js/player.js"></script>
   <script type="text/javascript" src="./js/app.js"></script>

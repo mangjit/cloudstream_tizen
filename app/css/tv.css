@@ -525,6 +525,32 @@ html, body {
   background-color: #172a4a;
 }
 
+.provider-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.provider-row .list-item-btn {
+  flex: 1;
+  margin-bottom: 0;
+  margin-right: 10px;
+}
+
+.btn-remove-small {
+  height: 58px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background-color: #7f1d1d;
+  color: #fee2e2;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .setting-row {
   display: flex;
   flex-direction: row;
